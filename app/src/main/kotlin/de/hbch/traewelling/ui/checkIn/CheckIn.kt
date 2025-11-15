@@ -270,6 +270,7 @@ fun CheckIn(
                     category = checkInViewModel.category,
                     lineName = checkInViewModel.lineName,
                     lineId = checkInViewModel.lineId,
+                    lineColor = checkInViewModel.lineColor,
                     operatorCode = checkInViewModel.operatorCode,
                     destination = checkInViewModel.destination
                 )

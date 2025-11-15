@@ -126,6 +126,7 @@ fun SelectDestination(
                             category = trip!!.safeProductType,
                             lineName = trip!!.lineName,
                             lineId = checkInViewModel.lineId,
+                            lineColor = trip!!.lineColor,
                             operatorCode = checkInViewModel.operatorCode,
                             destination = trip!!.destination.name,
                             modifier = Modifier.fillMaxWidth()
@@ -169,6 +170,7 @@ fun FromToTextRow(
     category: ProductType?,
     lineName: String,
     lineId: String?,
+    lineColor: String?,
     operatorCode: String?,
     destination: String
 ) {
@@ -189,7 +191,8 @@ fun FromToTextRow(
             operatorCode = operatorCode,
             modifier = Modifier.padding(start = 4.dp),
             defaultTextStyle = LocalFont.current.titleLarge,
-            journeyNumber = null
+            journeyNumber = null,
+            lineColorString = lineColor
         )
         Icon(
             painter = painterResource(id = R.drawable.ic_arrow_right),

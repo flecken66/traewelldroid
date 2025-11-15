@@ -182,7 +182,8 @@ private fun SuccessfulCheckInResult(
                 duration = journey.duration,
                 statusBusiness = checkInResponse.data.status.business,
                 operatorCode = journey.operator?.id,
-                lineId = journey.lineId
+                lineId = journey.lineId,
+                lineColor = journey.lineColor
             )
             Text(
                 text = stringResource(id = R.string.display_points, checkInResponse.data.points.points),

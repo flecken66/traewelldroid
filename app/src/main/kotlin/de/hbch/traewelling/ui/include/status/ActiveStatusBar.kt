@@ -68,6 +68,7 @@ fun ActiveStatusBar(
                         lineName = status.journey.line,
                         journeyNumber = null,
                         lineId = status.journey.lineId,
+                        lineColorString = status.journey.lineColor,
                         operatorCode = status.journey.operator?.id
                     )
                     Icon(

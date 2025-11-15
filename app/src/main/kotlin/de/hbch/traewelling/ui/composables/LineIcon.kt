@@ -14,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.RectangleShape
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -29,6 +30,10 @@ import de.hbch.traewelling.theme.LineIconStyle
 import de.hbch.traewelling.theme.LocalFont
 import de.hbch.traewelling.util.getSwitzerlandLineName
 
+private fun getContrastTextColor(background: Color): Color {
+    return if (background.luminance() > 0.5f) Color.Black else Color.White
+}
+
 @Composable
 fun LineIcon(
     lineName: String,
@@ -36,6 +41,7 @@ fun LineIcon(
     modifier: Modifier = Modifier,
     operatorCode: String? = null,
     lineId: String? = null,
+    lineColorString: String? = null,
     defaultTextStyle: TextStyle = LocalFont.current.bodyMedium,
     displayJourneyNumber: Boolean = true
 ) {
@@ -70,12 +76,38 @@ fun LineIcon(
     val displayedName =
         lineIcon?.displayedName ?: switzerlandString?.first?.text ?: lineName
 
+
+    val lineColor: Color? = try {
+        Color(android.graphics.Color.parseColor("#$lineColorString"))
+    }catch (_: IllegalArgumentException) {
+        null
+    }
+
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (lineIcon != null) {
+        if (lineColor != null) {
+
+            Box(
+                modifier = Modifier
+                    .widthIn(48.dp, 144.dp)
+                    .background(
+                        color = lineColor,
+                        shape = RoundedCornerShape(percent = 20)
+                    )
+                    .padding(2.dp)
+            ) {
+                Text(
+                    text = displayedName,
+                    modifier = Modifier.align(Alignment.Center),
+                    color = getContrastTextColor(lineColor),
+                    style = LineIconStyle,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        } else if (lineIcon != null) {
             Box(
                 modifier = when (lineIcon.shape) {
                     LineIconShape.circle -> Modifier
@@ -152,6 +184,7 @@ fun LineIconView(
     modifier: Modifier = Modifier,
     operatorCode: String? = null,
     lineId: String? = null,
+    lineColorString: String? = null,
     defaultTextStyle: TextStyle = LocalFont.current.bodyMedium
 ) {
     val opCode = operatorCode?.replace("nahreisezug", "") ?: ""
@@ -179,12 +212,37 @@ fun LineIconView(
     val displayedName =
         lineIcon?.displayedName ?: switzerlandString?.first?.text ?: lineName
 
+    val lineColor: Color? = try {
+        Color(android.graphics.Color.parseColor("#$lineColorString"))
+    }catch (_: IllegalArgumentException) {
+        null
+    }
+
     Row(
         modifier = modifier,
         horizontalArrangement = Arrangement.spacedBy(4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        if (lineIcon != null) {
+        if (lineColor != null) {
+
+            Box(
+                modifier = Modifier
+                    .widthIn(48.dp, 144.dp)
+                    .background(
+                        color = lineColor,
+                        shape = RoundedCornerShape(percent = 20)
+                    )
+                    .padding(2.dp)
+            ) {
+                Text(
+                    text = displayedName,
+                    modifier = Modifier.align(Alignment.Center),
+                    color = getContrastTextColor(lineColor),
+                    style = LineIconStyle,
+                    fontWeight = FontWeight.Bold
+                )
+            }
+        } else if (lineIcon != null) {
             Box(
                 modifier = Modifier
                     .widthIn(48.dp, 144.dp)
