@@ -199,8 +199,6 @@ fun CheckInCard(
                         statusBusiness = status.business,
                         message = status.getStatusBody(),
                         journeyNumber = status.journey.manualJourneyNumber ?: status.journey.journeyNumber,
-                        operatorCode = status.journey.operator?.id,
-                        lineId = status.journey.lineId,
                         lineColor = status.journey.lineColor,
                         userSelected = userSelected,
                         textClicked = statusClickedAction
@@ -329,8 +327,6 @@ fun CheckInCardContent(
     duration: Int,
     statusBusiness: StatusBusiness,
     message: Pair<AnnotatedString?, Map<String, InlineTextContent>>,
-    operatorCode: String? = null,
-    lineId: String? = null,
     lineColor: String? = null,
     userSelected: (String, Boolean, Boolean) -> Unit = { _, _, _ -> },
     textClicked: () -> Unit = { }
@@ -346,8 +342,6 @@ fun CheckInCardContent(
             kilometers = kilometers,
             duration = duration,
             statusBusiness = statusBusiness,
-            operatorCode = operatorCode,
-            lineId = lineId,
             lineColor = lineColor
         )
         if (!message.first.isNullOrEmpty()) {
@@ -387,8 +381,6 @@ fun StatusDetailsRow(
     duration: Int,
     statusBusiness: StatusBusiness,
     modifier: Modifier = Modifier,
-    operatorCode: String? = null,
-    lineId: String? = null,
     lineColor: String? = null
 ) {
     FlowRow(

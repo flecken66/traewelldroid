@@ -181,8 +181,6 @@ private fun SuccessfulCheckInResult(
                 kilometers = journey.distance,
                 duration = journey.duration,
                 statusBusiness = checkInResponse.data.status.business,
-                operatorCode = journey.operator?.id,
-                lineId = journey.lineId,
                 lineColor = journey.lineColor
             )
             Text(
