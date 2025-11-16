@@ -28,6 +28,7 @@ import de.hbch.traewelling.shared.SettingsViewModel
 import de.hbch.traewelling.shared.TrapezoidShape
 import de.hbch.traewelling.theme.LineIconStyle
 import de.hbch.traewelling.theme.LocalFont
+import de.hbch.traewelling.util.colorFromHex
 import de.hbch.traewelling.util.getSwitzerlandLineName
 
 private fun getContrastTextColor(background: Color): Color {
@@ -39,8 +40,6 @@ fun LineIcon(
     lineName: String,
     journeyNumber: String?,
     modifier: Modifier = Modifier,
-    operatorCode: String? = null,
-    lineId: String? = null,
     lineColorString: String? = null,
     defaultTextStyle: TextStyle = LocalFont.current.bodyMedium,
     displayJourneyNumber: Boolean = true
@@ -51,35 +50,11 @@ fun LineIcon(
     )
     val displayJourneyNumberSetting by settingsViewModel.displayJourneyNumber.observeAsState(true)
 
-    val opCode = operatorCode?.replace("nahreisezug", "") ?: ""
-
-    val lineIcon = LineIcons.getInstance().icons.firstOrNull {
-        it.lineId == lineId
-                && it.operatorCode == opCode
-    }
-
-    val shape: Shape = when (lineIcon?.shape) {
-        LineIconShape.circle -> CircleShape
-        LineIconShape.hexagon -> HexagonShape()
-        LineIconShape.pill -> RoundedCornerShape(percent = 50)
-        LineIconShape.rectangle_rounded_corner -> RoundedCornerShape(percent = 20)
-        LineIconShape.trapezoid -> TrapezoidShape()
-        else -> RectangleShape
-    }
-    val borderColor: Color = lineIcon?.getBorderColor() ?: Color.Transparent
-
-    val switzerlandString = getSwitzerlandLineName(
-        lineId = lineId ?: "",
-        productName = lineName.split(" ").getOrElse(0) { "" }
-    )
-
-    val displayedName =
-        lineIcon?.displayedName ?: switzerlandString?.first?.text ?: lineName
-
+    val displayedName = lineName.split(" (").firstOrNull() ?: lineName
 
     val lineColor: Color? = try {
-        Color(android.graphics.Color.parseColor("#$lineColorString"))
-    }catch (_: IllegalArgumentException) {
+        colorFromHex("#$lineColorString")
+    } catch (_: IllegalArgumentException) {
         null
     }
 
@@ -89,7 +64,6 @@ fun LineIcon(
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (lineColor != null) {
-
             Box(
                 modifier = Modifier
                     .widthIn(48.dp, 144.dp)
@@ -105,55 +79,6 @@ fun LineIcon(
                     color = getContrastTextColor(lineColor),
                     style = LineIconStyle,
                     fontWeight = FontWeight.Bold
-                )
-            }
-        } else if (lineIcon != null) {
-            Box(
-                modifier = when (lineIcon.shape) {
-                    LineIconShape.circle -> Modifier
-                        .width(32.dp)
-                        .aspectRatio(1f)
-                        .background(
-                            color = lineIcon.getBackgroundColor(),
-                            shape = shape
-                        )
-                        .border(2.dp, borderColor, shape)
-                        .padding(2.dp)
-
-                    else -> Modifier
-                        .widthIn(48.dp, 144.dp)
-                        .background(
-                            color = lineIcon.getBackgroundColor(),
-                            shape = shape
-                        )
-                        .border(2.dp, borderColor, shape)
-                        .padding(2.dp)
-                }
-            ) {
-                Text(
-                    text = displayedName,
-                    modifier = Modifier.align(Alignment.Center),
-                    color = lineIcon.getTextColor(),
-                    style = LineIconStyle,
-                    fontWeight = FontWeight.Bold
-                )
-            }
-        } else if (switzerlandString?.first != null) {
-            Box(
-                modifier = Modifier
-                    .widthIn(48.dp, 144.dp)
-                    .background(
-                        color = Color.Red
-                    )
-                    .padding(2.dp)
-            ) {
-                Text(
-                    text = switzerlandString.first!!,
-                    color = Color.White,
-                    style = LineIconStyle,
-                    fontWeight = FontWeight.Bold,
-                    inlineContent = switzerlandString.second,
-                    modifier = Modifier.align(Alignment.Center)
                 )
             }
         } else {

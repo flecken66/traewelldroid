@@ -187,8 +187,6 @@ fun FromToTextRow(
         }
         LineIcon(
             lineName = lineName,
-            lineId = lineId,
-            operatorCode = operatorCode,
             modifier = Modifier.padding(start = 4.dp),
             defaultTextStyle = LocalFont.current.titleLarge,
             journeyNumber = null,

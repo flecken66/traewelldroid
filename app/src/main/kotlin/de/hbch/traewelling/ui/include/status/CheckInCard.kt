@@ -403,8 +403,6 @@ fun StatusDetailsRow(
         LineIcon(
             lineName = line,
             modifier = alignmentModifier.padding(start = 4.dp),
-            operatorCode = operatorCode,
-            lineId = lineId,
             lineColorString = lineColor,
             journeyNumber = journeyNumber
         )

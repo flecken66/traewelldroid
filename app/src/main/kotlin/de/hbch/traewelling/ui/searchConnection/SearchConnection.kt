@@ -465,8 +465,6 @@ fun ConnectionListItem(
                 )
                 LineIcon(
                     lineName = hafasLine?.name ?: "",
-                    operatorCode = hafasLine?.operator?.id,
-                    lineId = hafasLine?.id,
                     journeyNumber = journeyNumber,
                     lineColorString = hafasLine?.lineColor
                 )
