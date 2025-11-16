@@ -1,9 +1,7 @@
 package de.hbch.traewelling.ui.composables
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -12,8 +10,6 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.RectangleShape
-import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
@@ -21,15 +17,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.ViewModelStoreOwner
 import androidx.lifecycle.viewmodel.compose.viewModel
-import de.hbch.traewelling.api.models.lineIcons.LineIconShape
-import de.hbch.traewelling.shared.HexagonShape
-import de.hbch.traewelling.shared.LineIcons
 import de.hbch.traewelling.shared.SettingsViewModel
-import de.hbch.traewelling.shared.TrapezoidShape
 import de.hbch.traewelling.theme.LineIconStyle
 import de.hbch.traewelling.theme.LocalFont
 import de.hbch.traewelling.util.colorFromHex
-import de.hbch.traewelling.util.getSwitzerlandLineName
 
 private fun getContrastTextColor(background: Color): Color {
     return if (background.luminance() > 0.5f) Color.Black else Color.White

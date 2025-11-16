@@ -125,9 +125,7 @@ fun SelectDestination(
                         FromToTextRow(
                             category = trip!!.safeProductType,
                             lineName = trip!!.lineName,
-                            lineId = checkInViewModel.lineId,
                             lineColor = trip!!.lineColor,
-                            operatorCode = checkInViewModel.operatorCode,
                             destination = trip!!.destination.name,
                             modifier = Modifier.fillMaxWidth()
                         )
@@ -169,9 +167,7 @@ fun FromToTextRow(
     modifier: Modifier = Modifier,
     category: ProductType?,
     lineName: String,
-    lineId: String?,
     lineColor: String?,
-    operatorCode: String?,
     destination: String
 ) {
     Row(
