@@ -551,6 +551,7 @@ fun TraewelldroidNavHost(
                 onCheckInForced = {
                     coroutineScope.launch {
                         checkInViewModel.forceCheckIn {
+                            navController.popBackStackAndNavigate(Dashboard, popUpToInclusive = true)
                             navController.navigate(
                                 CheckInResult
                             ) {
