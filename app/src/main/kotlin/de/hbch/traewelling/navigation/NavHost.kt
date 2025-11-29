@@ -505,19 +505,14 @@ fun TraewelldroidNavHost(
 
                         coroutineScope.launch {
                             checkInViewModel.checkIn(trwl, travelynx) { succeeded ->
-                                navController.navigate(
-                                    CheckInResult
-                                ) {
-                                    if (succeeded) {
-                                        secureStorage.storeObject(
-                                            SharedValues.SS_CHECK_IN_COUNT,
-                                            checkInCount + 1
-                                        )
-                                        popUpTo(navController.graph.findStartDestination().id) {
-                                            inclusive = false
-                                        }
-                                    }
-
+                                if (succeeded) {
+                                    secureStorage.storeObject(
+                                        SharedValues.SS_CHECK_IN_COUNT,
+                                        checkInCount + 1
+                                    )
+                                    navController.popBackStackAndNavigate(Dashboard, popUpToInclusive = true)
+                                }
+                                navController.navigate(CheckInResult) {
                                     launchSingleTop = true
                                 }
                             }
