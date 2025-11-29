@@ -494,8 +494,8 @@ fun TraewelldroidNavHost(
                             navController.navigate(
                                 StatusDetails(status.id)
                             ) {
-                                popUpTo(navController.graph.findStartDestination().id) {
-                                    inclusive = false
+                                popUpTo<CheckIn> {
+                                    inclusive = true
                                 }
                                 launchSingleTop = true
                             }
