@@ -451,6 +451,11 @@ fun TraewelldroidNavHost(
                     navController.navigate(
                         CheckIn(editMode)
                     ) {
+                        if (editMode){
+                            popUpTo<SelectDestination> {
+                                inclusive = true
+                            }
+                        }
                         launchSingleTop = true
                     }
                 }
